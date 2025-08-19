@@ -1,0 +1,52 @@
+{% extends "users/base.html" %}
+
+{% load static %}
+
+{% block css%}
+      <link rel="stylesheet" href="{% static "css\registration.css" %}">
+{%endblock%}
+
+{% block content%}
+    <div id="login-button">
+        <img src="\static\img\personal.png">
+        </img>
+    </div>
+    {% if messages or form.errors %}
+        {% if messages%}
+            {% for messages in messages%}
+                {{ messages }}
+            {% endfor %}
+        {% else %}
+            {{form.errors}}
+        {% endif %}
+    {% endif %}
+        <div id="container">
+            <h1>Регистрация</h1>
+                <span class="close-btn">
+                    <img src="\static\img\661783.png"></img>
+                </span>
+                <form action ="{% url 'users:registration'%}" method = 'post'>
+                    {% csrf_token %}
+                    {{ form.name }}
+                    {{ form.surname }}
+                    {{ form.email }}
+                    {{ form.username }}
+                    {{ form.password1 }}
+                    {{ form.password2 }}
+                    <input type="submit" value="Создать аккаунт">
+                    <div id="remember-container">
+                        <span id="forgotten">Уже есть аккаунт? Авторизоваться</span>
+                    </div>
+            </form>
+        </div>
+
+    <!-- Forgotten Password Container -->
+    <div id="forgotten-container">
+        <h1>Уверены, что есть аккаунт?</h1>
+        <span class="close-btn">
+        <img src="\static\img\661783.png"></img>
+        </span>
+        <form>
+        <a href="{% url 'users:authorization' %}" class="orange-btn">Войти</a>
+    </form>
+{% endblock content %}

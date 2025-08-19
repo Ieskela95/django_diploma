@@ -1,0 +1,22 @@
+{% extends "vouchers/base.html" %}
+{% load static %}
+
+
+{% block content%}
+<section>
+  <div class="glass">
+  <span><n1>Мечтаете о вашем отпуске</n1> <br><br>
+    <b class="textb">Хватит мечтать - пора слетать</b></span>
+  </div>
+  <div class="wrap">
+    <form action="{% url 'vouchers'%}"target="_blank">
+    <button class="button">Выбрать тур</button>
+    </form>
+  </div>
+  <div class="glass">
+    <span><n1>Нажимайте на кнопку и пушествуйте</n1> <br><br>
+    <b class="textb">Заряжайтесь отдыхом</b></span>
+  </div>
+  </body>
+</section>
+{% endblock %}

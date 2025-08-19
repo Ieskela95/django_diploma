@@ -1,0 +1,49 @@
+{% extends "vouchers/base.html" %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href= "{% static "css/tours.css" %}">
+{% endblock %}
+
+{% block content%}
+<table width="100%" border="1" cellspacing="0" cellpadding="4">
+  <caption align="top">
+    <p class="textp">Туры</p>
+  </caption>
+  <tr>
+    <th width="320"></th>
+    <th >Страна </th>
+    <th>Город</th>
+    <th>Название отели</th>
+    <th>Длительность</th>
+    <th>Экскурсия</th>
+    <th>Трансфер</th>
+    <th>С рейсом</th>
+    <th>Питание включено</th>
+    <th>Стоимость</th>
+    
+  </tr>
+  <tbody>
+    {% for tour in tours%}
+          <tr>
+            <td><img width="310" height="260" src="/media/{{ tour.image }}"></td>
+            <td style="font-size: 20px">{{ tour.country }} </td>
+            <td style="font-size: 20px">{{ tour.city }} </td>
+            <td style="font-size: 20px">{{ tour.hotel }} </td>
+            <td style="text-align: center">{{ tour.duration }} </td>
+            <td style="font-size: 20px">{{ tour.transfer }} </td>
+            <td style="font-size: 20px">{{ tour.flight }} </td>
+            <td style="font-size: 20px">{{ tour.trip }} </td>
+            <td style="font-size: 20px">{{ tour.food_included }} </td>
+            <td style="font-size: 20px">{{ tour.price }} руб </td>
+            <td> <div class="card-footer text-center"> 
+              <a class="btn btn-outline-success"
+                href="#">
+                  Оформить
+              </a>
+            </td>
+          </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

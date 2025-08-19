@@ -1,0 +1,34 @@
+{% extends "vouchers/base.html" %}
+{% load static %}
+
+{% block css%}
+  <link rel="stylesheet" type="text/css" href="{% static "css\news.css" %}">
+{%endblock%}
+
+{% block content%}
+<body>
+  <table>
+    {% for el in news%}
+      <tbody>
+        <tr>
+          <th style="text-align: center">
+            <img  width="350" height="300" src="/media/{{ el.image }}">
+          </th>
+        </tr>
+        <tr class="textcolor">
+          <td>{{ el.title }}</td>
+        </tr>
+        <tr class="textcolor">
+          <td width="310">{{ el.anons }}</td>
+        </tr>
+        <tr>
+          <td valign="top" width="280">{{ el.full_text }}</td>
+        </tr>
+        <tr>
+          <td valign="top" width="280">{{ el.data }}</td>
+        </tr>
+      </tbody>
+    {% endfor %}
+  </table>
+</body>
+{%endblock%}

@@ -1,0 +1,45 @@
+{% extends "users/base.html" %}
+
+{% load static %}
+
+{% block content%}
+    <body>
+      <div id="login-button">
+      <img src="\static\img\personal.png">
+      </img>
+    </div>
+    {% if form.errors %}
+      {{form.errors}}
+    {% endif %}
+      <div id="container">
+      <h1>Авторизация</h1>
+      <span class="close-btn">
+        <img src="\static\img\661783.png"></img>
+      </span>
+
+      <form action="{% url 'users:authorization' %}" method="post">
+        {% csrf_token %}
+        {{ form.username }}
+        {{ form.password }}
+        <input type="submit" value="Авторизация">
+        <div id="remember-container">
+          <span id="remember">
+            <a href="{% url 'users:registration' %}">Нужен аккаунт? Зарегистрируйся!</a>
+          </span>
+          <span id="forgotten">Забыли пароль?</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Forgotten Password Container -->
+    <div id="forgotten-container">
+      <h1>Восстановление</h1>
+      <span class="close-btn">
+        <img src="\static\img\661783.png"></img>
+      </span>
+
+      <form>
+        <input type="login" name="login" placeholder="Логин">
+        <a href="#" class="orange-btn">Восстановить</a>
+      </form>
+{% endblock content%}
